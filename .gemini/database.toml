@@ -1,0 +1,71 @@
+# Supabase / PostgreSQL configuration
+[features]
+pgvector = true
+rls_enabled = true
+
+[tables]
+
+# Students' answers to individual questions in any assessment
+# RLS: Only allow the student (student_id = auth.uid()) to read/write their own answers.
+[[tables]]
+name = "assessment_answers"
+primary_key = "student_id"
+columns = [
+  "assessment_id",
+  "question_id",
+  "answer",
+  "created_at timestamptz"
+]
+
+# User profile information
+# RLS: Only user can read/update their profile (id = auth.uid()).
+[[tables]]
+name = "profiles"
+primary_key = "id"
+columns = [
+  "username",
+  "email",
+  "is_verified",
+  "created_at timestamptz"
+]
+
+# Static list of questions (created by system)
+# RLS: Read = public. Write = only with service_role key.
+[[tables]]
+name = "questions"
+primary_key = "id"
+columns = [
+  "question_type",
+  "subject_id",
+  "created_at timestamptz",
+  "question_text",
+  "answers"
+]
+
+# Entire assessment attempt per student
+# RLS: Only allow the student (user_id = auth.uid()) to read/write their own assessment.
+[[tables]]
+name = "student_assessments"
+primary_key = "id"
+columns = [
+  "user_id",
+  "subject_id",
+  "created_at timestamptz",
+  "student_answers"
+]
+
+# List of subjects
+# RLS: Read = public. Write = only with service_role.
+[[tables]]
+name = "subjects"
+primary_key = "id"
+columns = [
+  "name",
+  "slug",
+  "created_at timestamptz"
+]
+
+[security]
+jwt_validation_middleware = true
+jwt_public_key_env = "JWT_SECRET"
+parameterized_queries_only = true

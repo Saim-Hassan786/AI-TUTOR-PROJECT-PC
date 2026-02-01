@@ -1,0 +1,66 @@
+[project]
+name = "ai-teacher-backend"
+version = "0.1.0"
+description = "AI-driven teaching automation system backend"
+readme = "README.md"
+authors = [
+    { name = "Saim-Hassan786", email = "saimaiengineer@gmail.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.100.0",
+    "uvicorn[standard]",
+    "pydantic>=2.0.0",
+    "supabase",
+    "httpx",
+    "python-jose[cryptography]",
+    "python-dotenv",
+    "python-slugify>=8.0.4",
+]
+
+[project.scripts]
+ai-teacher-project = "src.backend.app.main:app"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/backend"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+select = ["E", "F", "W", "I", "N", "D", "UP", "A", "C4", "ISC", "TID", "B", "RCN", "PL", "PT", "SIM", "ARG", "PTH", "TD", "FIX", "ERA", "PD", "PGH", "PLC", "PLE", "NPY", "PERF", "FURB", "FA"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+pretty = true
+show_column_numbers = true
+show_error_codes = true
+warn_unreachable = true
+no_implicit_optional = true
+check_untyped_defs = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.envs.default]
+dependencies = [
+    "ai-teacher-backend",
+    "ruff",
+    "mypy",
+    "pytest",
+    "pytest-asyncio",
+    "pytest-mock",
+]

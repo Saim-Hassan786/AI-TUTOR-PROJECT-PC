@@ -1,0 +1,102 @@
+[
+  {
+    "content": "Have you ever done any programming or logical problem-solving before?",
+    "options": [
+      "No, I’m completely new to programming",
+      "Yes, I’ve done some basic logic or puzzles",
+      "Yes, I’ve tried coding a little before",
+      "Yes, I’m familiar with programming concepts"
+    ],
+    "question_type": "multiple_choice"
+  },
+  {
+    "content": "How comfortable are you using a computer for tasks like installing software or using online tools?",
+    "options": [
+      "Not very comfortable",
+      "Somewhat comfortable",
+      "Comfortable with guidance",
+      "Very comfortable"
+    ],
+    "question_type": "multiple_choice"
+  },
+  {
+    "content": "Which of the following best describes your goal for learning Python?",
+    "options": [
+      "To start a career in programming or tech",
+      "To automate tasks or make my work easier",
+      "To learn data science or AI later",
+      "Just exploring or learning for fun"
+    ],
+    "question_type": "multiple_choice"
+  },
+  {
+    "content": "Which statement best describes your understanding of how computers follow instructions?",
+    "options": [
+      "I have no idea how that works",
+      "I know computers follow specific steps (algorithms)",
+      "I know a bit about logic or sequences",
+      "I understand how programming languages control computers"
+    ],
+    "question_type": "multiple_choice"
+  },
+  {
+    "content": "When learning something new, which method helps you most?",
+    "options": [
+      "Watching videos or demonstrations",
+      "Reading explanations or guides",
+      "Doing hands-on exercises or practice",
+      "Discussing with others or asking questions"
+    ],
+    "question_type": "multiple_choice"
+  },
+  {
+    "content": "How much time do you plan to dedicate to learning Python each week?",
+    "options": [
+      "Less than 2 hours",
+      "2–4 hours",
+      "5–8 hours",
+      "More than 8 hours"
+    ],
+    "question_type": "multiple_choice"
+  },
+  {
+    "content": "Which of these sounds most interesting to you?",
+    "options": [
+      "Creating websites or apps",
+      "Analyzing data and making predictions",
+      "Automating tasks or writing scripts",
+      "Making games or creative projects"
+    ],
+    "question_type": "multiple_choice"
+  },
+  {
+    "content": "How confident do you feel about solving problems step-by-step logically?",
+    "options": [
+      "Not confident at all",
+      "Somewhat confident",
+      "Fairly confident",
+      "Very confident"
+    ],
+    "question_type": "multiple_choice"
+  },
+  {
+    "content": "Do you have any prior experience with basic math, logic, or algorithms?",
+    "options": [
+      "No experience",
+      "A little (basic math or logic puzzles)",
+      "Moderate (learned algorithms or reasoning before)",
+      "Strong experience with problem-solving"
+    ],
+    "question_type": "multiple_choice"
+  },
+  {
+    "content": "How do you prefer to learn and get feedback while studying Python?",
+    "options": [
+      "Step-by-step lessons with quizzes",
+      "Small projects and challenges",
+      "Guided practice with explanations",
+      "Independent learning with feedback later"
+    ],
+    "question_type": "multiple_choice"
+  }
+]

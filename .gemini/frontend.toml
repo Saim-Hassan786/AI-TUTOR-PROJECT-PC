@@ -1,0 +1,43 @@
+# Frontend configuration for ai-teacher-project
+# Next.js + TypeScript + TailwindCSS + shadcn/ui
+
+
+[framework]
+name = "nextjs"
+typescript = true
+strict = true
+port = 3000
+dev_command = "npm run dev"
+build_command = "npm run build"
+start_command = "npm start"
+
+
+[ui]
+css = "tailwindcss"
+component_library = "shadcn/ui"
+icons = "lucide-react"
+
+
+[supabase]
+url_env = "SUPABASE_URL"
+anon_key_env = "SUPABASE_ANON_KEY"
+
+
+[auth]
+use_client_auth = true
+redirect_after_login = "/app"
+redirect_after_logout = "/"
+
+
+[linting]
+eslint = true
+prettier = true
+
+
+[testing]
+unit_tests = "src/frontend/tests/unit"
+e2e_tests = "src/frontend/tests/e2e"
+
+
+[devtools]
+vite = false

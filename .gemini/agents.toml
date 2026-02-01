@@ -1,0 +1,110 @@
+# ======================================================================
+#  Agent / LLM Orchestration Configuration
+#  Uses the OpenAI Agents SDK + LiteLLM + Gemini as the primary model.
+#  All agent operations MUST use async I/O.
+# ======================================================================
+
+[llm]
+default = "gemini"
+timeout_seconds = 60
+max_tokens = 2048
+streaming = true
+structured_output = true
+
+# ----------------------------------------------------------------------
+# Gemini LLM Provider (main model for reasoning)
+# ----------------------------------------------------------------------
+[llm.gemini]
+api_key_env = "GEMINI_API_KEY"
+provider = "google"
+model = "gemini-pro"  # Use gemini-2.5-flash model if 'pro' is not permitted
+temperature = 0.2
+max_retries = 5
+retry_backoff_seconds = 2
+
+# ----------------------------------------------------------------------
+# LiteLLM Adapter Layer
+# Makes the system fully model-agnostic (Gemini, OpenAI, Claude etc.)
+# ----------------------------------------------------------------------
+[llm.litellm]
+enabled = true
+adapter = "litellm.adapters.gemini"  # Auto-wraps Gemini for Agents SDK usage
+
+# ======================================================================
+#  Agent Framework
+#  Agents will be implemented using:
+#     - OpenAI Agents SDK
+#     - Async workflows
+#     - Typed tool definitions
+# ======================================================================
+[agents]
+sdk = "openai-agents"
+async_required = true
+tool_timeout_seconds = 45
+workflow_timeout_seconds = 300
+default_agent_dir = "src/backend/app/agents"
+
+# ======================================================================
+#  Workflows
+# ======================================================================
+[workflows]
+path = "src/backend/app/agents/workflows"
+default_timeout_seconds = 300
+expects_async = true
+
+# ======================================================================
+#  Tools
+#  Implement in src/backend/app/agents/tools
+#  Every tool must be:
+#      - async
+#      - fully typed
+#      - documented
+#      - return structured JSON
+# ======================================================================
+[tools]
+required = [
+  Will be updated gradually
+]
+tool_dir = "src/backend/app/agents/tools"
+async_only = true
+
+# ======================================================================
+#  Logging & Observability
+# ======================================================================
+[logging]
+level = "INFO"
+structured = true
+output = "stdout"
+log_agent_steps = true
+
+[observability]
+trace_enabled = false
+metrics_endpoint = ""
+
+# ======================================================================
+#  Retry Configuration
+# ======================================================================
+[retry]
+max_attempts = 5
+initial_backoff_seconds = 1
+max_backoff_seconds = 30
+
+# ======================================================================
+#  MCP Servers
+# ======================================================================
+[mcp]
+enabled = true
+default_servers = [
+  "github-mcp-server will be added soon",
+  "playwright",
+  "context7"
+]
+
+# ======================================================================
+#  Testing Configuration
+# ======================================================================
+[testing]
+mock_llm = true
+mock_supabase = true
+agent_unit_tests = "src/backend/tests/unit/agents"
+agent_integration_tests = "src/backend/tests/integration/agents"

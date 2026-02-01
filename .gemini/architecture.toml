@@ -1,0 +1,51 @@
+# Project architecture configuration for ai-teacher-project
+# Keep secrets in environment variables (.env) and do NOT commit them.
+
+
+[project]
+name = "ai-teacher-project"
+description = "AI-powered educational automation system (FastAPI backend, Next.js frontend, Supabase, MCP, OpenAI Agents)"
+version = "0.1.0"
+language = "python3.11"
+
+
+[paths]
+backend = "src/backend/app"
+frontend = "src/frontend/src"
+tests = "src/backend/tests"
+agents = "src/backend/app/agents"
+
+
+[services.backend]
+framework = "fastapi"
+host = "0.0.0.0"
+port = 8000
+entrypoint = "uvicorn src.backend.app.main:app --reload"
+python = "3.11"
+package_manager = "uv"
+lint = ["ruff", "black"]
+test_command = "pytest -q"
+
+
+[services.frontend]
+framework = "nextjs"
+host = "localhost"
+port = 3000
+entrypoint = "npm run dev"
+package_manager = "npm"
+ui = ["tailwindcss", "shadcn/ui"]
+typescript = true
+
+
+[services.agents]
+runner = "openai_agents_sdk"
+orchestrator = "liteLLM"
+entrypoint = "python src/backend/app/agents/main.py"
+log_level = "info"
+concurrency = 4
+
+
+[services.mcp]
+enabled = true
+servers = ["playwright", "context7"]
+mock_external_services = true
